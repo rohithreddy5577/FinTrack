@@ -1,10 +1,13 @@
-from flask import Flask, jsonify
+import os
+import hmac
+
+from flask import Flask, jsonify, request
 from flask_cors import CORS
 
 from config import Config
 from database.db import db
 
-# Import models so SQLAlchemy knows all database tables
+# Import models
 from models import User, Transaction, Budget, Goal
 
 # Import route blueprints
@@ -16,26 +19,40 @@ from routes.goals import goals_bp
 
 app = Flask(__name__)
 
-
 # Application configuration
 app.config.from_object(Config)
 
 
+# Production environment
+is_production = os.getenv("FLASK_ENV") == "production"
+
+
 # Session security settings
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False  # Development only
+app.config["SESSION_COOKIE_SECURE"] = is_production
+app.config["SESSION_COOKIE_SAMESITE"] = (
+    "None" if is_production else "Lax"
+)
 
 
-# Allow requests from the local frontend
+# Allowed frontend origins
+allowed_origins = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500"
+]
+
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url:
+    allowed_origins.append(frontend_url.rstrip("/"))
+
+
+# CORS configuration
 CORS(
     app,
     resources={
         r"/api/*": {
-            "origins": [
-                "http://127.0.0.1:5500",
-                "http://localhost:5500"
-            ]
+            "origins": allowed_origins
         }
     },
     supports_credentials=True
@@ -46,19 +63,10 @@ CORS(
 db.init_app(app)
 
 
-# Register authentication routes
+# Register routes
 app.register_blueprint(auth_bp)
-
-
-# Register transaction routes
 app.register_blueprint(transactions_bp)
-
-
-# Register budget routes
 app.register_blueprint(budgets_bp)
-
-
-# Register goals routes
 app.register_blueprint(goals_bp)
 
 
@@ -88,7 +96,6 @@ def health():
 def database_test():
 
     try:
-
         with db.engine.connect() as connection:
             connection.exec_driver_sql("SELECT 1")
 
@@ -98,7 +105,6 @@ def database_test():
         })
 
     except Exception:
-
         app.logger.exception("Database connection failed")
 
         return jsonify({
@@ -106,12 +112,21 @@ def database_test():
         }), 500
 
 
-# Initialize database tables
+# Initialize database tables securely
 @app.route("/api/init-db", methods=["POST"])
 def initialize_database():
 
-    try:
+    expected_token = os.getenv("INIT_DB_TOKEN")
+    received_token = request.headers.get("X-Init-Token", "")
 
+    if not expected_token or not hmac.compare_digest(
+        received_token, expected_token
+    ):
+        return jsonify({
+            "message": "Unauthorized"
+        }), 401
+
+    try:
         db.create_all()
 
         return jsonify({
@@ -125,7 +140,6 @@ def initialize_database():
         })
 
     except Exception:
-
         app.logger.exception("Table creation failed")
 
         return jsonify({
@@ -133,7 +147,7 @@ def initialize_database():
         }), 500
 
 
-# Run application
+# Run application locally
 if __name__ == "__main__":
 
     app.run(
