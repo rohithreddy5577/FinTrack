@@ -1,4 +1,4 @@
-const LOGOUT_API = "http://127.0.0.1:5000/api/auth/logout";
+const LOGOUT_API = "https://fintrack-x7eu.onrender.com/api/auth/logout";
 
 document.addEventListener("click", async function (event) {
 

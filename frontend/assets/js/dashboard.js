@@ -3,8 +3,7 @@
 // FINTRACK - DASHBOARD
 // Flask + MySQL Integration
 // ==========================================
-
-const DASHBOARD_API = "http://127.0.0.1:5000/api";
+const DASHBOARD_API = "https://fintrack-x7eu.onrender.com/api";
 
 
 // ==========================================

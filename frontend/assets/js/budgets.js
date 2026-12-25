@@ -5,7 +5,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const API_URL = "http://127.0.0.1:5000/api/budgets";
+    const API_URL = "https://fintrack-x7eu.onrender.com/api/budgets";
 
     // ========================================
     // HTML ELEMENTS

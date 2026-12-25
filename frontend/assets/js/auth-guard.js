@@ -1,4 +1,4 @@
-const AUTH_API = "http://127.0.0.1:5000/api/auth";
+const AUTH_API = "https://fintrack-x7eu.onrender.com/api/auth";
 
 async function checkAuthentication() {
 
