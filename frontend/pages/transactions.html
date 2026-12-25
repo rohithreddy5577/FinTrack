@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Transactions | FinTrack</title>
+
+    <meta name="description" content="Manage and monitor your income and expenses in FinTrack.">
+    <meta name="theme-color" content="#081426">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body class="app-page">
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="../index.html" class="brand" aria-label="FinTrack Home">
+            <span class="brand-icon">F</span>
+            <span>fintrack<span class="brand-dot">.</span></span>
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="transactions.html"
+               class="sidebar-link active"
+               aria-current="page">
+                ⇄ Transactions
+            </a>
+
+            <a href="budgets.html" class="sidebar-link">
+                ◷ Budgets
+            </a>
+
+            <a href="analytics.html" class="sidebar-link">
+                ▥ Analytics
+            </a>
+
+            <a href="goals.html" class="sidebar-link">
+                ◎ Savings Goals
+            </a>
+
+            <a href="reports.html" class="sidebar-link">
+                ▤ Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="settings.html" class="sidebar-link">
+                ⚙ Settings
+            </a>
+
+            <a href="login.html" class="sidebar-link" data-logout>
+                ↪ Log out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <span class="eyebrow">MONEY MANAGEMENT</span>
+                <h1>Transactions</h1>
+                <p>Manage and monitor your income and expenses.</p>
+            </div>
+
+            <button type="button"
+                    class="btn btn-primary"
+                    id="showTransactionForm">
+                + Add Transaction
+            </button>
+
+        </header>
+
+
+        <!-- Transaction Summary -->
+        <section class="dashboard-kpis" aria-label="Transaction summary">
+
+            <article class="kpi-card">
+                <span>Total Transactions</span>
+                <h2 id="totalTransactions">0</h2>
+                <small>No records yet</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Total Income</span>
+                <h2 id="transactionTotalIncome">₹0.00</h2>
+                <small>All recorded income</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Total Expenses</span>
+                <h2 id="transactionTotalExpenses">₹0.00</h2>
+                <small>All recorded expenses</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Net Balance</span>
+                <h2 id="transactionNetBalance">₹0.00</h2>
+                <small>No activity yet</small>
+            </article>
+
+        </section>
+
+
+        <!-- Add Transaction Form -->
+        <section class="dashboard-panel transaction-form-panel"
+                 id="transactionFormPanel"
+                 hidden>
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Add Transaction</h3>
+                    <p>Enter your income or expense details.</p>
+                </div>
+
+                <button type="button"
+                        class="close-form"
+                        id="closeTransactionForm"
+                        aria-label="Close transaction form">
+                    ✕
+                </button>
+
+            </div>
+
+            <form id="transactionForm" class="transaction-form">
+
+                <div class="form-group">
+                    <label for="transactionType">Transaction Type</label>
+
+                    <select id="transactionType" required>
+                        <option value="">Select type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionTitle">Description</label>
+
+                    <input type="text"
+                           id="transactionTitle"
+                           placeholder="e.g. Monthly salary"
+                           maxlength="150"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionAmount">Amount (₹)</label>
+
+                    <input type="number"
+                           id="transactionAmount"
+                           placeholder="Enter amount"
+                           min="0.01"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionCategory">Category</label>
+
+                    <select id="transactionCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Education">Education</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Health">Health</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionDate">Date</label>
+
+                    <input type="date"
+                           id="transactionDate"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+
+                    <select id="paymentMethod" required>
+                        <option value="">Select payment method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Card">Debit/Credit Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="transaction-form-actions">
+
+                    <button type="submit" class="btn btn-primary">
+                        Save Transaction
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary">
+                        Clear
+                    </button>
+
+                </div>
+
+                <p id="transactionMessage"
+                   class="form-message"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Transaction History -->
+        <section class="dashboard-panel transactions-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Transaction History</h3>
+                    <p>View and manage your financial records.</p>
+                </div>
+
+            </div>
+
+
+            <!-- Filters -->
+            <div class="transaction-filters">
+
+                <input type="search"
+                       id="transactionSearch"
+                       placeholder="Search transactions..."
+                       aria-label="Search transactions">
+
+                <select id="typeFilter" aria-label="Filter by transaction type">
+                    <option value="all">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+
+                <select id="categoryFilter" aria-label="Filter by category">
+                    <option value="all">All Categories</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Education">Education</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+            </div>
+
+
+            <!-- Transaction Table -->
+            <div class="transaction-table-wrapper">
+
+                <table class="transaction-table">
+
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Payment</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionTableBody">
+
+                        <tr>
+                            <td colspan="7" class="table-empty">
+
+                                <div class="empty-icon">⇄</div>
+
+                                <strong>No transactions yet</strong>
+
+                                <p>
+                                    Add your first transaction to get started.
+                                </p>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/transactions.js"></script>
+<script src="../assets/js/auth-guard.js"></script>
+<script src="../assets/js/logout.js"></script>
+
+</body>
+</html>

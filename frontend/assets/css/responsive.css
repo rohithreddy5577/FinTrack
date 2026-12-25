@@ -1,0 +1,296 @@
+/* ==============================
+   FINTRACK - RESPONSIVE DESIGN
+================================ */
+
+
+/* Tablets and Small Laptops */
+
+@media (max-width: 1024px) {
+
+    .hero-content {
+        gap: 35px;
+    }
+
+    .hero-copy h1 {
+        font-size: 48px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        gap: 40px;
+    }
+
+}
+
+
+/* Mobile Navigation and Tablets */
+
+@media (max-width: 768px) {
+
+    /* General Layout */
+
+    .section-padding {
+        padding: 75px 0;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+
+    /* Navigation */
+
+    .header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+        padding: 15px 5% 22px;
+
+        background: #0c1b30;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links > a {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-actions {
+        justify-content: space-between;
+        padding-top: 18px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        padding-top: 70px;
+        padding-bottom: 75px;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .hero-copy {
+        text-align: center;
+    }
+
+    .hero-copy h1,
+    .hero-copy > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-trust {
+        justify-content: center;
+    }
+
+    .hero-dashboard {
+        width: min(100%, 520px);
+        margin: auto;
+    }
+
+
+    /* About */
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .about-text h2 {
+        font-size: 36px;
+    }
+
+
+    /* CTA */
+
+    .cta-content {
+        padding: 50px 22px;
+    }
+
+}
+
+
+/* Mobile Phones */
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        padding-top: 55px;
+    }
+
+    .hero-copy h1 {
+        font-size: 38px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-copy > p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-trust {
+        gap: 12px;
+        font-size: 10px;
+    }
+
+
+    /* Dashboard Preview */
+
+    .dashboard-window {
+        padding: 10px;
+    }
+
+    .preview-content {
+        padding: 16px 5px 5px;
+    }
+
+    .balance-card {
+        padding: 16px;
+    }
+
+    .balance-card h2 {
+        font-size: 24px;
+    }
+
+    .preview-stats {
+        gap: 9px;
+    }
+
+    .stat-card {
+        padding: 12px;
+    }
+
+    .stat-card h3 {
+        font-size: 14px;
+    }
+
+
+    /* Features */
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .feature-card {
+        padding: 25px 22px;
+    }
+
+
+    /* Section Headings */
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2,
+    .about-text h2,
+    .cta-content h2 {
+        font-size: 31px;
+    }
+
+
+    /* Footer */
+
+    .footer-links {
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+}
+
+
+/* Prevent Oversized Content on Small Screens */
+
+@media (max-width: 360px) {
+
+    .hero-copy h1 {
+        font-size: 33px;
+    }
+
+    .preview-heading h3 {
+        font-size: 14px;
+    }
+
+    .balance-card h2 {
+        font-size: 21px;
+    }
+
+    .dashboard-window {
+        padding: 8px;
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

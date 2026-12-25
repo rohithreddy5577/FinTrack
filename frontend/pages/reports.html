@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reports | FinTrack</title>
+
+    <meta name="description" content="Generate, review and export your personal financial reports with FinTrack.">
+    <meta name="theme-color" content="#081426">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body class="app-page">
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a href="../index.html" class="brand" aria-label="FinTrack Home">
+            <span class="brand-icon">F</span>
+            <span>fintrack<span class="brand-dot">.</span></span>
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="sidebar-nav" aria-label="Main navigation">
+
+            <a href="dashboard.html" class="sidebar-link">
+                ▦ Dashboard
+            </a>
+
+            <a href="transactions.html" class="sidebar-link">
+                ⇄ Transactions
+            </a>
+
+            <a href="budgets.html" class="sidebar-link">
+                ◷ Budgets
+            </a>
+
+            <a href="analytics.html" class="sidebar-link">
+                ▥ Analytics
+            </a>
+
+            <a href="goals.html" class="sidebar-link">
+                ◎ Savings Goals
+            </a>
+
+            <a href="reports.html"
+               class="sidebar-link active"
+               aria-current="page">
+                ▤ Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="settings.html" class="sidebar-link">
+                ⚙ Settings
+            </a>
+
+            <a href="login.html" class="sidebar-link" data-logout>
+                ↪ Log out
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+
+            <div>
+                <span class="eyebrow">FINANCIAL SUMMARY</span>
+                <h1>Reports</h1>
+                <p>Review and export your financial activity.</p>
+            </div>
+
+        </header>
+
+
+        <!-- Report Filters -->
+        <section class="dashboard-panel report-filter-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Generate Report</h3>
+                    <p>Select a period for your financial report.</p>
+                </div>
+
+            </div>
+
+            <form id="reportForm" class="transaction-form">
+
+                <div class="form-group">
+
+                    <label for="reportType">Report Type</label>
+
+                    <select id="reportType"
+                            aria-label="Select report type"
+                            required>
+
+                        <option value="all">All Transactions</option>
+                        <option value="income">Income Report</option>
+                        <option value="expense">Expense Report</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="reportStartDate">Start Date</label>
+
+                    <input type="date"
+                           id="reportStartDate"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="reportEndDate">End Date</label>
+
+                    <input type="date"
+                           id="reportEndDate"
+                           required>
+
+                </div>
+
+                <div class="transaction-form-actions">
+
+                    <button type="submit" class="btn btn-primary">
+                        Generate Report
+                    </button>
+
+                    <button type="reset" class="btn btn-secondary">
+                        Clear
+                    </button>
+
+                </div>
+
+                <p id="reportMessage"
+                   class="form-message"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+            </form>
+
+        </section>
+
+
+        <!-- Report Summary -->
+        <section class="dashboard-kpis" aria-label="Report summary">
+
+            <article class="kpi-card">
+                <span>Total Income</span>
+                <h2 id="reportIncome">₹0.00</h2>
+                <small>Selected period</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Total Expenses</span>
+                <h2 id="reportExpenses">₹0.00</h2>
+                <small>Selected period</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Net Balance</span>
+                <h2 id="reportBalance">₹0.00</h2>
+                <small>Income minus expenses</small>
+            </article>
+
+            <article class="kpi-card">
+                <span>Transactions</span>
+                <h2 id="reportCount">0</h2>
+                <small>Records found</small>
+            </article>
+
+        </section>
+
+
+        <!-- Report Details -->
+        <section class="dashboard-panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h3>Report Details</h3>
+                    <p>Your financial records for the selected period.</p>
+                </div>
+
+                <button class="btn btn-secondary"
+                        id="exportReport"
+                        type="button"
+                        disabled>
+                    ↓ Export CSV
+                </button>
+
+            </div>
+
+
+            <!-- Empty State -->
+            <div class="empty-state"
+                 id="reportEmptyState"
+                 aria-live="polite">
+
+                <div class="empty-icon">▤</div>
+
+                <h3>No report data available</h3>
+
+                <p>
+                    Add transactions to your account
+                    before generating financial reports.
+                </p>
+
+                <a href="transactions.html" class="btn btn-primary">
+                    Add Transactions
+                </a>
+
+            </div>
+
+
+            <!-- Report Table -->
+            <div class="table-container"
+                 id="reportTableContainer"
+                 hidden>
+
+                <table class="transaction-table">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reportTableBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/reports.js"></script>
+<script src="../assets/js/auth-guard.js"></script>
+<script src="../assets/js/logout.js"></script>
+
+</body>
+</html>
