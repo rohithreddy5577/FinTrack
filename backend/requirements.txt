@@ -4,4 +4,3 @@ Flask-CORS
 PyMySQL
 python-dotenv
 Flask-Bcrypt
-gunicorn
